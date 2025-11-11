@@ -1,0 +1,214 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile - KhetLink{% endblock %}
+
+{% block extra_css %}
+<style>
+    .profile-container {
+        padding: 48px 20px;
+        min-height: 100vh;
+    }
+
+    .profile-header {
+        margin-bottom: 48px;
+    }
+
+    .profile-header h1 {
+        font-size: 32px;
+        font-weight: 700;
+    }
+
+    .profile-wrapper {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 48px;
+    }
+
+    .profile-sidebar {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius);
+        padding: 32px;
+        text-align: center;
+        height: fit-content;
+    }
+
+    .profile-picture {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        margin: 0 auto 20px;
+        background: var(--bg-tertiary);
+        border: 3px solid var(--accent-green);
+        object-fit: cover;
+    }
+
+    .profile-sidebar h2 {
+        font-size: 20px;
+        margin-bottom: 8px;
+    }
+
+    .profile-role {
+        display: inline-block;
+        background: rgba(107, 206, 140, 0.1);
+        color: var(--accent-green);
+        padding: 6px 12px;
+        border-radius: var(--radius);
+        font-size: 13px;
+        margin-bottom: 24px;
+    }
+
+    .profile-content {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius);
+        padding: 32px;
+    }
+
+    .form-section {
+        margin-bottom: 40px;
+    }
+
+    .form-section-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .profile-form .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .profile-form .form-row.full {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 32px;
+    }
+
+    .form-actions .btn {
+        flex: 1;
+    }
+
+    @media (max-width: 1024px) {
+        .profile-wrapper {
+            grid-template-columns: 1fr;
+        }
+
+        .profile-sidebar {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            text-align: left;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .profile-picture {
+            margin: 0;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .profile-form .form-row {
+            grid-template-columns: 1fr;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="container">
+        <div class="profile-header">
+            <h1>My Profile</h1>
+        </div>
+
+        <div class="profile-wrapper">
+            <!-- Sidebar -->
+            <div class="profile-sidebar">
+                <img src="{{ user.profile_picture }}" alt="Profile" class="profile-picture">
+                <div>
+                    <h2>{{ user.first_name }} {{ user.last_name }}</h2>
+                    <span class="profile-role">{{ user.role }}</span>
+                    <p style="font-size: 13px; color: var(--text-secondary); margin: 12px 0 0 0;">{{ user.email }}</p>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="profile-content">
+                <form method="POST" action="{{ url_for('update_profile') }}" enctype="multipart/form-data" class="profile-form">
+                    <div class="form-section">
+                        <div class="form-section-title">Personal Information</div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input type="text" name="first_name" class="input-field" value="{{ user.first_name }}">
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <input type="text" name="last_name" class="input-field" value="{{ user.last_name or '' }}">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" class="input-field" value="{{ user.email }}" disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="form-section-title">Contact & Location</div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" name="phone" class="input-field" placeholder="+91 XXXXXXXXXX" value="{{ user.phone or '' }}">
+                            </div>
+                            <div class="form-group">
+                                <label>Location</label>
+                                <input type="text" name="location" class="input-field" placeholder="City, District" value="{{ user.location or '' }}">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="form-section-title">About You</div>
+                        
+                        <div class="form-group form-row full">
+                            <label>Bio</label>
+                            <textarea name="bio" class="input-field" placeholder="Tell other farmers about yourself..." rows="4">{{ user.bio or '' }}</textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="form-section-title">Profile Picture</div>
+                        
+                        <div class="form-group">
+                            <label>Upload New Picture</label>
+                            <input type="file" name="profile_picture" class="input-field" accept="image/*">
+                            <small style="color: var(--text-secondary); display: block; margin-top: 8px;">PNG, JPG, JPEG (Max 5MB)</small>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-outline btn-lg">Cancel</a>
+                        <button type="submit" class="btn btn-primary btn-lg">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

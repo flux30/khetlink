@@ -1,0 +1,19 @@
+<svg width="300" height="200" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="300" height="200" fill="#161616"/>
+  
+  <!-- Icon Circle -->
+  <circle cx="150" cy="85" r="30" fill="#1e1e1e"/>
+  
+  <!-- Camera Icon -->
+  <path d="M140 80 L160 80 L160 90 L140 90 Z M135 82 L165 82 L165 92 L135 92 Z" fill="#6bce8c" opacity="0.6"/>
+  <circle cx="150" cy="85" r="8" fill="none" stroke="#6bce8c" stroke-width="2" opacity="0.6"/>
+  
+  <!-- Text -->
+  <text x="150" y="130" text-anchor="middle" font-family="Lexend, Arial, sans-serif" font-size="14" font-weight="600" fill="#6bce8c">
+    No Image Available
+  </text>
+  <text x="150" y="150" text-anchor="middle" font-family="Lexend, Arial, sans-serif" font-size="11" fill="#a8a8a8">
+    Equipment photo not uploaded
+  </text>
+</svg>

@@ -1,0 +1,365 @@
+{% extends 'base.html' %}
+
+{% block title %}KhetLink - Farm Equipment Rental Platform{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* Hero Section */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -15%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(107, 206, 140, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(60px);
+    z-index: 0;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    margin-bottom: 20px;
+    font-size: 48px;
+    font-weight: 700;
+  }
+
+  .hero-description {
+    font-size: 18px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* Features Section */
+  .features {
+    background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    padding: 96px 20px;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .section-header h2 {
+    font-size: 36px;
+    margin-bottom: 16px;
+  }
+
+  .section-header p {
+    color: var(--text-secondary);
+    font-size: 18px;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .feature-card {
+    padding: 32px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    transition: var(--transition);
+    text-align: center;
+  }
+
+  .feature-card:hover {
+    border-color: var(--accent-green);
+    transform: translateY(-8px);
+    box-shadow: 0 12px 32px rgba(107, 206, 140, 0.15);
+  }
+
+  .feature-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+    display: inline-block;
+  }
+
+  .feature-card h3 {
+    margin-bottom: 12px;
+    color: var(--text-primary);
+  }
+
+  .feature-card p {
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.7;
+    font-size: 14px;
+  }
+
+  /* How It Works */
+  .how-it-works {
+    padding: 96px 20px;
+    background: var(--bg-primary);
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 32px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .step {
+    text-align: center;
+  }
+
+  .step-number {
+    width: 60px;
+    height: 60px;
+    background: var(--accent-green);
+    color: var(--bg-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 auto 20px;
+  }
+
+  .step h3 {
+    margin-bottom: 12px;
+    color: var(--text-primary);
+  }
+
+  .step p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* Stats */
+  .stats {
+    padding: 64px 20px;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 32px;
+    text-align: center;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .stat-number {
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: 700;
+    color: var(--accent-green);
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    color: var(--text-secondary);
+    font-size: 16px;
+  }
+
+  /* CTA Banner */
+  .cta-banner {
+    padding: 64px 20px;
+    background: linear-gradient(135deg, rgba(107, 206, 140, 0.05) 0%, rgba(107, 206, 140, 0.02) 100%);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    text-align: center;
+    margin: 80px auto;
+    max-width: 800px;
+  }
+
+  .cta-banner h2 {
+    margin-bottom: 20px;
+  }
+
+  .cta-banner p {
+    font-size: 18px;
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      padding: 60px 16px;
+      min-height: auto;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+    }
+
+    .hero-cta {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-cta .btn {
+      width: 100%;
+    }
+
+    .features,
+    .how-it-works,
+    .stats {
+      padding: 64px 16px;
+    }
+
+    .features-grid,
+    .steps-grid,
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cta-banner {
+      margin: 48px 16px;
+      padding: 40px 20px;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Rent Farm Equipment <span style="color: var(--accent-green);">Effortlessly</span></h1>
+    <p class="hero-description">
+      Connect directly with equipment owners. Fair pricing, transparent communication, and secure bookings—all on one trusted platform built for Indian farmers.
+    </p>
+    <div class="hero-cta">
+      {% if session.user_id %}
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">Browse Equipment</a>
+      {% else %}
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">Browse Equipment</a>
+        <a href="{{ url_for('signup') }}" class="btn btn-outline btn-lg">Get Started Free</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features">
+  <div class="container">
+    <div class="section-header">
+      <h2>Why Choose KhetLink?</h2>
+      <p>Everything you need for affordable, reliable equipment rental</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Quick & Easy</h3>
+        <p>List your equipment or find rentals in minutes. Simple, intuitive process designed for farmers.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h3>Direct Chat</h3>
+        <p>Communicate directly with owners and renters. No middlemen, no hidden costs or surprises.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>Fair Pricing</h3>
+        <p>Negotiate prices directly with equipment owners. Get the best deals for your farming needs.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Verified & Safe</h3>
+        <p>All users email-verified. Secure bookings and transparent transactions guaranteed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works">
+  <div class="container">
+    <div class="section-header">
+      <h2>How It Works</h2>
+      <p>Get started in just 4 simple steps</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Create Account</h3>
+        <p>Sign up with email verification in less than 2 minutes. Choose your role: Renter or Owner.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Browse or List</h3>
+        <p>Browse available equipment or list yours with photos, specifications, and daily rates.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Connect & Discuss</h3>
+        <p>Chat directly with owners or renters. Negotiate terms that work perfectly for you.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <h3>Book & Use</h3>
+        <p>Confirm your booking and start using the equipment you need for your farming operations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div>
+        <div class="stat-number">50K+</div>
+        <div class="stat-label">Active Farmers</div>
+      </div>
+      <div>
+        <div class="stat-number">10K+</div>
+        <div class="stat-label">Equipment Available</div>
+      </div>
+      <div>
+        <div class="stat-number">₹50Cr+</div>
+        <div class="stat-label">Total Rentals</div>
+      </div>
+      <div>
+        <div class="stat-number">4.8★</div>
+        <div class="stat-label">Average Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Banner -->
+<div class="container">
+  <div class="cta-banner">
+    <h2>Ready to Transform Your Farming?</h2>
+    <p>Join thousands of Indian farmers already using KhetLink to save time and money.</p>
+    <a href="{{ url_for('signup') }}" class="btn btn-primary btn-lg">Create Free Account Today</a>
+  </div>
+</div>
+{% endblock %}

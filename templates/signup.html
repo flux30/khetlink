@@ -1,0 +1,803 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Up - KhetLink{% endblock %}
+
+{% block extra_css %}
+<style>
+  .signup-wrapper {
+    min-height: calc(100vh - 64px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    background: #0c0d0c;
+  }
+
+  .signup-left {
+    background: linear-gradient(135deg, rgba(107, 206, 140, 0.1) 0%, rgba(107, 206, 140, 0.05) 100%);
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid #1e1e1e;
+  }
+
+  .signup-left h1 {
+    font-family: 'Lexend', sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: #f2f2f2;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  .signup-left p {
+    font-family: 'Lexend', sans-serif;
+    font-size: 16px;
+    color: #a8a8a8;
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+
+  .benefits-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .benefit-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .benefit-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .benefit-text h3 {
+    font-family: 'Lexend', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #f2f2f2;
+    margin-bottom: 6px;
+  }
+
+  .benefit-text p {
+    font-family: 'Lexend', sans-serif;
+    font-size: 14px;
+    color: #a8a8a8;
+    margin: 0;
+  }
+
+  .signup-right {
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .signup-card {
+    max-width: 100%;
+  }
+
+  .form-header {
+    margin-bottom: 32px;
+  }
+
+  .form-header h2 {
+    font-family: 'Lexend', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #f2f2f2;
+    margin-bottom: 8px;
+  }
+
+  .form-header p {
+    font-family: 'Lexend', sans-serif;
+    font-size: 14px;
+    color: #a8a8a8;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-family: 'Lexend', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #f2f2f2;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .form-group label .required {
+    color: #ef4444;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-row.full {
+    grid-template-columns: 1fr;
+  }
+
+  .password-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .input-field {
+    width: 100%;
+    background: #161616;
+    border: 1px solid #1e1e1e;
+    border-radius: 8px;
+    color: #f2f2f2;
+    padding: 12px 14px;
+    font-family: 'Lexend', sans-serif;
+    font-size: 14px;
+    transition: all 0.2s;
+    box-sizing: border-box;
+  }
+
+  .input-field::placeholder {
+    color: #808080;
+  }
+
+  .input-field:focus {
+    outline: none;
+    border-color: #6bce8c;
+    box-shadow: 0 0 0 3px rgba(107, 206, 140, 0.1);
+  }
+
+  .password-input {
+    padding-right: 40px;
+  }
+
+  .password-toggle {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    color: #a8a8a8;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    transition: color 0.2s;
+    padding: 0;
+  }
+
+  .password-toggle:hover {
+    color: #6bce8c;
+  }
+
+  .password-toggle svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .role-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .role-option {
+    position: relative;
+  }
+
+  .role-option input {
+    display: none;
+  }
+
+  .role-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: #161616;
+    border: 1px solid #1e1e1e;
+    border-radius: 8px;
+    color: #a8a8a8;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Lexend', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .role-option input:checked + .role-label {
+    background: #6bce8c;
+    color: #0c0d0c;
+    border-color: #6bce8c;
+  }
+
+  .role-option input:hover + .role-label {
+    border-color: #6bce8c;
+  }
+
+  .checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .checkbox-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    cursor: pointer;
+    accent-color: #6bce8c;
+  }
+
+  .checkbox-group label {
+    font-family: 'Lexend', sans-serif;
+    font-size: 13px;
+    color: #a8a8a8;
+    cursor: pointer;
+    margin: 0;
+    font-weight: 400;
+  }
+
+  .checkbox-group a {
+    color: #6bce8c;
+    text-decoration: none;
+  }
+
+  .checkbox-group a:hover {
+    color: #7fe4a3;
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: #6bce8c;
+    color: #0c0d0c;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-family: 'Lexend', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 16px;
+  }
+
+  .submit-btn:hover:not(:disabled) {
+    background: #7fe4a3;
+    transform: scale(1.02);
+    box-shadow: 0 0 14px rgba(107, 206, 140, 0.35);
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .form-footer {
+    text-align: center;
+    border-top: 1px solid #1e1e1e;
+    padding-top: 16px;
+  }
+
+  .form-footer p {
+    font-family: 'Lexend', sans-serif;
+    font-size: 14px;
+    color: #a8a8a8;
+    margin: 0;
+  }
+
+  .form-footer a {
+    color: #6bce8c;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+
+  .form-footer a:hover {
+    color: #7fe4a3;
+  }
+
+  .form-error {
+    color: #ef4444;
+    font-size: 12px;
+    margin-top: 6px;
+    display: block;
+    font-family: 'Lexend', sans-serif;
+  }
+
+  /* OTP Section Styles */
+  .otp-section {
+    display: none;
+  }
+
+  .otp-section.visible {
+    display: block;
+  }
+
+  .otp-section h3 {
+    font-family: 'Lexend', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #f2f2f2;
+    margin-bottom: 8px;
+  }
+
+  .otp-section p {
+    font-family: 'Lexend', sans-serif;
+    font-size: 14px;
+    color: #a8a8a8;
+    margin-bottom: 24px;
+  }
+
+  .otp-inputs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    justify-content: center;
+  }
+
+  .otp-box {
+    width: 50px;
+    height: 50px;
+    text-align: center;
+    font-family: 'Lexend', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    background: #161616;
+    border: 2px solid #1e1e1e;
+    border-radius: 8px;
+    color: #6bce8c;
+    transition: all 0.2s;
+  }
+
+  .otp-box:focus {
+    outline: none;
+    border-color: #6bce8c;
+    box-shadow: 0 0 0 3px rgba(107, 206, 140, 0.1);
+  }
+
+  .error-box {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid #ef4444;
+    color: #ef4444;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-family: 'Lexend', sans-serif;
+    font-size: 13px;
+    margin-bottom: 20px;
+    display: none;
+  }
+
+  .error-box.visible {
+    display: block;
+  }
+
+  @media (max-width: 1024px) {
+    .signup-wrapper {
+      grid-template-columns: 1fr;
+    }
+    .signup-left {
+      display: none;
+    }
+    .signup-right {
+      padding: 40px 24px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .signup-right {
+      padding: 32px 16px;
+    }
+    .form-header h2 {
+      font-size: 24px;
+    }
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+    .otp-inputs {
+      gap: 8px;
+    }
+    .otp-box {
+      width: 40px;
+      height: 40px;
+      font-size: 18px;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="signup-wrapper">
+  <!-- Left Side - Benefits -->
+  <div class="signup-left">
+    <div>
+      <h1>Join KhetLink Today</h1>
+      <p>Start renting or listing agricultural equipment in minutes. Connect with a trusted community of farmers.</p>
+      
+      <div class="benefits-list">
+        <div class="benefit-item">
+          <div class="benefit-icon">✓</div>
+          <div class="benefit-text">
+            <h3>Quick Setup</h3>
+            <p>Create your account in less than 2 minutes with email verification</p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="benefit-icon">💬</div>
+          <div class="benefit-text">
+            <h3>Direct Communication</h3>
+            <p>Chat directly with owners and renters without middlemen</p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="benefit-icon">💰</div>
+          <div class="benefit-text">
+            <h3>Fair Pricing</h3>
+            <p>Negotiate equipment rates directly and transparently</p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="benefit-icon">🔒</div>
+          <div class="benefit-text">
+            <h3>Verified & Secure</h3>
+            <p>All users verified via email for a trusted community</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Side - Form -->
+  <div class="signup-right">
+    <div class="signup-card">
+      <div id="signup-form-section">
+        <div class="form-header">
+          <h2>Create Account</h2>
+          <p>Join thousands of Indian farmers on KhetLink</p>
+        </div>
+
+        <div id="errorBox" class="error-box"></div>
+
+        <form method="POST" id="signup-form">
+          <!-- First Name and Last Name Row -->
+          <div class="form-row">
+            <!-- First Name -->
+            <div class="form-group">
+              <label for="first_name">First Name <span class="required">*</span></label>
+              <input 
+                type="text" 
+                id="first_name" 
+                name="first_name" 
+                class="input-field" 
+                placeholder="Your first name"
+                required>
+            </div>
+
+            <!-- Last Name -->
+            <div class="form-group">
+              <label for="last_name">Last Name</label>
+              <input 
+                type="text" 
+                id="last_name" 
+                name="last_name" 
+                class="input-field" 
+                placeholder="Your last name">
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">Email Address <span class="required">*</span></label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              class="input-field" 
+              placeholder="your@email.com"
+              required>
+          </div>
+
+          <!-- Role / I am a -->
+          <div class="form-group">
+            <label>I am a... <span class="required">*</span></label>
+            <div class="role-selector">
+              <div class="role-option">
+                <input 
+                  type="radio" 
+                  id="renter" 
+                  name="role" 
+                  value="Buyer"
+                  required>
+                <label for="renter" class="role-label">Buyer</label>
+              </div>
+              <div class="role-option">
+                <input 
+                  type="radio" 
+                  id="owner" 
+                  name="role" 
+                  value="Owner">
+                <label for="owner" class="role-label">Owner</label>
+              </div>
+              <div class="role-option">
+                <input 
+                  type="radio" 
+                  id="both" 
+                  name="role" 
+                  value="Both">
+                <label for="both" class="role-label">Both</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label for="password">Password <span class="required">*</span></label>
+            <div class="password-container">
+              <input 
+                type="password" 
+                id="password" 
+                name="password" 
+                class="input-field password-input" 
+                placeholder="Min. 6 characters"
+                required>
+              <button type="button" class="password-toggle" id="password-toggle">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="form-group">
+            <label for="confirm_password">Confirm Password <span class="required">*</span></label>
+            <div class="password-container">
+              <input 
+                type="password" 
+                id="confirm_password" 
+                name="confirm_password" 
+                class="input-field password-input" 
+                placeholder="Confirm your password"
+                required>
+              <button type="button" class="password-toggle" id="confirm-password-toggle">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Terms Checkbox -->
+          <div class="checkbox-group">
+            <input type="checkbox" id="terms" name="terms" required>
+            <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="submit-btn">Continue to OTP Verification</button>
+
+          <!-- Form Footer -->
+          <div class="form-footer">
+            <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+          </div>
+        </form>
+      </div>
+
+      <!-- OTP Section -->
+      <div id="otp-section" class="otp-section">
+        <div class="form-header">
+          <h2>Verify Email</h2>
+          <p>Enter the 6-digit code sent to your email</p>
+        </div>
+
+        <div id="otpErrorBox" class="error-box"></div>
+
+        <h3>Enter OTP</h3>
+        <p>Check your email for the verification code</p>
+
+        <div class="otp-inputs">
+          <input type="text" class="otp-box" maxlength="1" data-index="0">
+          <input type="text" class="otp-box" maxlength="1" data-index="1">
+          <input type="text" class="otp-box" maxlength="1" data-index="2">
+          <input type="text" class="otp-box" maxlength="1" data-index="3">
+          <input type="text" class="otp-box" maxlength="1" data-index="4">
+          <input type="text" class="otp-box" maxlength="1" data-index="5">
+        </div>
+
+        <button type="button" class="submit-btn" id="verifyOtpBtn">Verify OTP</button>
+
+        <div class="form-footer" style="margin-top: 24px;">
+          <p><a href="#" id="resendOtpLink" style="cursor: pointer;">Didn't receive code? Resend</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let signupEmail = '';
+  let signupData = {};
+
+  // Password toggle functionality
+  function setupPasswordToggle(inputId, toggleId) {
+    const input = document.getElementById(inputId);
+    const toggle = document.getElementById(toggleId);
+
+    if (!input || !toggle) return;
+
+    toggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+      
+      toggle.innerHTML = isPassword 
+        ? `<svg viewBox="0 0 24 24" fill="none">
+             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+             <circle cx="12" cy="12" r="3"/>
+             <line x1="1" y1="23" x2="23" y2="1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+           </svg>`
+        : `<svg viewBox="0 0 24 24" fill="none">
+             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+             <circle cx="12" cy="12" r="3"/>
+           </svg>`;
+    });
+  }
+
+  setupPasswordToggle('password', 'password-toggle');
+  setupPasswordToggle('confirm_password', 'confirm-password-toggle');
+
+  // Form submission
+  document.getElementById('signup-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirm_password').value;
+    
+    if (password !== confirmPassword) {
+      showError('Passwords do not match');
+      return;
+    }
+
+    if (password.length < 6) {
+      showError('Password must be at least 6 characters');
+      return;
+    }
+
+    const formData = new FormData(document.getElementById('signup-form'));
+    signupData = Object.fromEntries(formData);
+    signupEmail = signupData.email;
+
+    try {
+      const response = await fetch('{{ url_for("signup") }}', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(signupData)
+      });
+      
+      const result = await response.json();
+      if (result.success) {
+        // Hide form, show OTP section
+        document.getElementById('signup-form-section').style.display = 'none';
+        document.getElementById('otp-section').classList.add('visible');
+        
+        // Focus on first OTP box
+        document.querySelector('.otp-box[data-index="0"]').focus();
+      } else {
+        showError(result.error || 'Error sending OTP');
+      }
+    } catch (error) {
+      showError('An error occurred. Please try again.');
+    }
+  });
+
+  // OTP box handling
+  document.querySelectorAll('.otp-box').forEach((box, index) => {
+    box.addEventListener('input', (e) => {
+      if (e.target.value && index < 5) {
+        document.querySelectorAll('.otp-box')[index + 1].focus();
+      }
+    });
+
+    box.addEventListener('keydown', (e) => {
+      if (e.key === 'Backspace' && !e.target.value && index > 0) {
+        document.querySelectorAll('.otp-box')[index - 1].focus();
+      }
+    });
+  });
+
+  // OTP verification
+  document.getElementById('verifyOtpBtn').addEventListener('click', async () => {
+    const otpBoxes = document.querySelectorAll('.otp-box');
+    const otp = Array.from(otpBoxes).map(box => box.value).join('');
+    
+    if (otp.length !== 6) {
+      showOtpError('Please enter all 6 digits');
+      return;
+    }
+    
+    try {
+      const response = await fetch('{{ url_for("verify_otp") }}', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({email: signupEmail, otp: otp})
+      });
+      
+      const result = await response.json();
+      if (result.success) {
+        // Redirect to login
+        window.location.href = '{{ url_for("login") }}';
+      } else {
+        showOtpError(result.error || 'Invalid OTP');
+      }
+    } catch (error) {
+      showOtpError('Verification failed. Please try again.');
+    }
+  });
+
+  function showError(message) {
+    const errorBox = document.getElementById('errorBox');
+    errorBox.textContent = message;
+    errorBox.classList.add('visible');
+    setTimeout(() => {
+      errorBox.classList.remove('visible');
+    }, 5000);
+  }
+
+  function showOtpError(message) {
+    const errorBox = document.getElementById('otpErrorBox');
+    errorBox.textContent = message;
+    errorBox.classList.add('visible');
+    setTimeout(() => {
+      errorBox.classList.remove('visible');
+    }, 5000);
+  }
+
+  // Resend OTP
+  document.getElementById('resendOtpLink').addEventListener('click', async (e) => {
+    e.preventDefault();
+    
+    try {
+      const response = await fetch('{{ url_for("signup") }}', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(signupData)
+      });
+      
+      const result = await response.json();
+      if (result.success) {
+        showOtpError('OTP resent successfully!');
+        // Clear OTP boxes
+        document.querySelectorAll('.otp-box').forEach(box => box.value = '');
+        document.querySelector('.otp-box[data-index="0"]').focus();
+      }
+    } catch (error) {
+      showOtpError('Error resending OTP');
+    }
+  });
+</script>
+{% endblock %}

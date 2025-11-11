@@ -1,0 +1,255 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ user.first_name }} {{ user.last_name }} - KhetLink{% endblock %}
+
+{% block extra_css %}
+<style>
+    .profile-container {
+        padding: 48px 20px;
+        min-height: 100vh;
+    }
+
+    .back-button {
+        margin-bottom: 24px;
+    }
+
+    .profile-wrapper {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 48px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .profile-sidebar {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius);
+        padding: 32px;
+        text-align: center;
+        height: fit-content;
+    }
+
+    .profile-picture {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        margin: 0 auto 20px;
+        background: var(--bg-tertiary);
+        border: 3px solid var(--accent-green);
+        object-fit: cover;
+    }
+
+    .profile-sidebar h2 {
+        font-size: 20px;
+        margin-bottom: 8px;
+    }
+
+    .profile-role {
+        display: inline-block;
+        background: rgba(107, 206, 140, 0.1);
+        color: var(--accent-green);
+        padding: 6px 12px;
+        border-radius: var(--radius);
+        font-size: 13px;
+        margin-bottom: 24px;
+    }
+
+    .profile-content {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius);
+        padding: 32px;
+    }
+
+    .info-section {
+        margin-bottom: 32px;
+        padding-bottom: 32px;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .info-section:last-child {
+        border-bottom: none;
+    }
+
+    .info-section h3 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: var(--accent-green);
+    }
+
+    .info-item {
+        margin-bottom: 12px;
+        padding: 12px;
+        background: var(--bg-tertiary);
+        border-radius: var(--radius);
+    }
+
+    .info-label {
+        font-size: 12px;
+        color: var(--text-secondary);
+        margin-bottom: 4px;
+    }
+
+    .info-value {
+        font-size: 14px;
+        color: var(--text-primary);
+        font-weight: 500;
+    }
+
+    .contact-button {
+        width: 100%;
+        margin-top: 16px;
+    }
+
+    .listings-section h3 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: var(--accent-green);
+    }
+
+    .listings-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+    }
+
+    .listing-card {
+        background: var(--bg-tertiary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius);
+        overflow: hidden;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .listing-card:hover {
+        border-color: var(--accent-green);
+        transform: translateY(-4px);
+    }
+
+    .listing-image {
+        width: 100%;
+        height: 150px;
+        background: var(--bg-secondary);
+        overflow: hidden;
+    }
+
+    .listing-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .listing-info {
+        padding: 12px;
+    }
+
+    .listing-title {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 4px;
+        color: var(--text-primary);
+    }
+
+    .listing-price {
+        font-size: 13px;
+        color: var(--accent-green);
+        font-weight: 600;
+    }
+
+    @media (max-width: 1024px) {
+        .profile-wrapper {
+            grid-template-columns: 1fr;
+        }
+
+        .profile-sidebar {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 20px;
+            text-align: left;
+        }
+
+        .profile-picture {
+            margin: 0;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="back-button">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline btn-sm">← Back to Equipment</a>
+    </div>
+
+    <div class="profile-wrapper">
+        <!-- Sidebar -->
+        <div class="profile-sidebar">
+            <img src="{{ user.profile_picture }}" alt="Profile" class="profile-picture">
+            <div>
+                <h2>{{ user.first_name }} {{ user.last_name }}</h2>
+                <span class="profile-role">{{ user.role }}</span>
+                <p style="font-size: 13px; color: var(--text-secondary); margin: 12px 0 0 0;">{{ user.email }}</p>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="profile-content">
+            <!-- About Section -->
+            {% if user.bio or user.location or user.phone %}
+                <div class="info-section">
+                    <h3>About</h3>
+                    {% if user.bio %}
+                        <div class="info-item">
+                            <div class="info-label">Bio</div>
+                            <div class="info-value">{{ user.bio }}</div>
+                        </div>
+                    {% endif %}
+                    {% if user.location %}
+                        <div class="info-item">
+                            <div class="info-label">Location</div>
+                            <div class="info-value">📍 {{ user.location }}</div>
+                        </div>
+                    {% endif %}
+                    {% if user.phone %}
+                        <div class="info-item">
+                            <div class="info-label">Phone</div>
+                            <div class="info-value">{{ user.phone }}</div>
+                        </div>
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            <!-- Listings Section -->
+            {% if user.products %}
+                <div class="listings-section">
+                    <h3>Equipment Listed ({{ user.products | length }})</h3>
+                    <div class="listings-grid">
+                        {% for product in user.products | selectattr('status', 'equalto', 'active') %}
+                            <a href="{{ url_for('product_detail', product_id=product.id) }}" class="listing-card" style="text-decoration: none;">
+                                <div class="listing-image">
+                                    {% set images = product.images | from_json %}
+                                    {% if images and images[0] %}
+                                        <img src="{{ url_for('static', filename=images[0]) }}" alt="{{ product.title }}">
+                                    {% else %}
+                                        <img src="{{ url_for('static', filename='images/placeholder.svg') }}" alt="No image">
+                                    {% endif %}
+                                </div>
+                                <div class="listing-info">
+                                    <div class="listing-title">{{ product.title }}</div>
+                                    <div class="listing-price">₹{{ product.price_per_day }}/day</div>
+                                </div>
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% else %}
+                <p style="color: var(--text-secondary); text-align: center; padding: 40px;">No equipment listings yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
